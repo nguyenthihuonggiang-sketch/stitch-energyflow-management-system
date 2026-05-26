@@ -1,0 +1,430 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#ded8e0",
+                    "primary-container": "#6750a4",
+                    "inverse-on-surface": "#f5eff7",
+                    "outline": "#7a7582",
+                    "on-tertiary-container": "#503d00",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#494551",
+                    "on-surface": "#1d1b20",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#4f378a",
+                    "on-secondary-container": "#645a7d",
+                    "secondary-fixed-dim": "#cdc0e9",
+                    "on-primary-fixed": "#22005d",
+                    "surface-variant": "#e6e0e9",
+                    "surface-container-high": "#ece6ee",
+                    "tertiary-fixed": "#ffdf93",
+                    "primary": "#4f378a",
+                    "background": "#fdf7ff",
+                    "primary-fixed": "#e9ddff",
+                    "on-background": "#1d1b20",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#63597c",
+                    "on-primary-container": "#e0d2ff",
+                    "primary-fixed-dim": "#cfbcff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface": "#fdf7ff",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#e7c365",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed": "#1f1635",
+                    "inverse-surface": "#322f35",
+                    "tertiary": "#765b00",
+                    "surface-container-highest": "#e6e0e9",
+                    "secondary-fixed": "#e9ddff",
+                    "surface-container-low": "#f8f2fa",
+                    "surface-bright": "#fdf7ff",
+                    "outline-variant": "#cbc4d2",
+                    "secondary-container": "#e1d4fd",
+                    "tertiary-container": "#c9a74d",
+                    "inverse-primary": "#cfbcff",
+                    "surface-tint": "#6750a4",
+                    "on-secondary-fixed-variant": "#4b4263",
+                    "surface-container": "#f2ecf4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "12px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "container-margin": "24px",
+                    "base": "8px",
+                    "lg": "24px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .quiet-checkbox {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #7a7582;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+        .quiet-checkbox:checked {
+            background-color: #4f378a; /* Primary for completion */
+            border-color: #4f378a;
+        }
+        .quiet-checkbox:checked::after {
+            content: 'check';
+            font-family: 'Material Symbols Outlined';
+            font-size: 14px;
+            color: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.02);
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="flex flex-col h-screen py-md px-sm bg-surface-container-low border-r border-outline-variant/20 w-64 shrink-0 shadow-sm">
+<div class="flex items-center gap-sm px-sm mb-xl">
+<img alt="EnergyFlow Logo" class="w-8 h-8 rounded-lg" data-alt="A clean, minimalist abstract logo for a productivity application named EnergyFlow, featuring organic flowing lines in deep forest green and mint tones on a white background, embodying calm and focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-UXAV0nhHqhl9fCZxW9rwEL8Dgxk5nNkiaO3UYWxVvd2eRBuuI90P7WhQLwD5n1DDIS0SSeoqqxkKNCYqIAfTriKTpwKnkFpxjD-m5jwcx-PZjyynUrAISiWp0gUwR10J_rY9p2mIXUBEoRurxtCzPQtZwory6qyejleiOA7AphTbr9X5QLRc5xYa7n_TLae9M0AY62FK80-c012I2hANda68Hkau2-doyfE737uAxqnT46WMsoWt3rFoFiyaTBXDj2onUHt3XH2t">
+<div>
+<h1 class="font-headline-md text-primary font-semibold tracking-tight">EnergyFlow</h1>
+<p class="font-label-md text-on-surface-variant">Deep Focus</p>
+</div>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-sm py-sm rounded-lg hover:bg-surface-container-high transition-colors duration-200 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Smart Queue</span>
+</a>
+<!-- Active State: All Tasks -->
+<a class="flex items-center gap-md px-sm py-sm rounded-lg text-primary font-bold border-r-4 border-primary bg-primary/5 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="checklist" style="font-variation-settings: 'FILL' 1;">checklist</span>
+<span class="font-label-md">All Tasks</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg hover:bg-surface-container-high transition-colors duration-200 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md">History</span>
+</a>
+<a class="flex items-center gap-md px-sm py-sm rounded-lg hover:bg-surface-container-high transition-colors duration-200 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-sm py-md">
+<button class="w-full flex items-center justify-center gap-xs py-sm bg-[#2D4C3E] text-white rounded-xl font-label-md hover:opacity-90 transition-all"><span class="material-symbols-outlined text-[18px]" data-icon="add">add</span> New Task</button>
+<div class="mt-xl flex items-center gap-sm">
+<img alt="User avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a focused creative professional, soft warm lighting, minimalist background, looking directly at the camera with a calm and confident expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqLNcOsrObN9Vp9NgxcpIAB26wcLzUFJ2cYJGsXYs_ZU6OtI0fxw9DQDezggztuS1pYMN7MEIu37n9yyUqCOEQe1IiTuvTUbxbodBStwJw1EAfsf8KFTwp50GADHvNGJGESLcY-H2ELZrEQalemhofBvUC5_guZPjjWQj0cHLPnISaGZULM2NBJtnCEDIK2BTMgJGmDAl81K6jnBDVVztmH7-oove2LiKNATPk4hVxN1rEny5Yz8zKMJlViSGhUBfRKT0Vg4jH2v1Z">
+<div class="overflow-hidden">
+<p class="font-label-md text-on-surface truncate">Alex Chen</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Pro Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col overflow-hidden relative">
+<!-- TopAppBar (Shared Component) -->
+<header class="flex justify-between items-center h-16 px-lg w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant/10 z-40">
+<div class="flex items-center gap-lg">
+<h2 class="font-headline-sm text-primary font-bold">All Tasks</h2>
+<div class="hidden md:flex gap-md">
+<a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Focus Mode</a>
+<a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Daily Rhythm</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="search">search</span>
+<input class="pl-xl pr-md py-xs bg-surface-container-low border border-outline-variant rounded-xl font-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary w-64 transition-all" placeholder="Search tasks..." type="text">
+</div>
+<button class="material-symbols-outlined p-xs text-on-surface-variant hover:text-on-surface transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined p-xs text-on-surface-variant hover:text-on-surface transition-colors" data-icon="account_circle">account_circle</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-lg bg-surface-container-lowest">
+<div class="max-w-[1200px] mx-auto space-y-lg">
+<!-- Filters Row -->
+<section class="flex flex-wrap items-center justify-between gap-md">
+<div class="flex flex-wrap items-center gap-sm">
+<span class="font-label-md text-on-surface-variant mr-xs">Filter by:</span>
+<!-- Energy Chips -->
+<div class="flex bg-surface-container-low p-xs rounded-lg gap-xs">
+<button class="px-md py-xs rounded-md bg-white shadow-sm text-primary font-label-md border border-outline-variant/10">All</button>
+<button class="px-md py-xs rounded-md text-on-surface-variant hover:bg-white/50 transition-colors font-label-md">High</button>
+<button class="px-md py-xs rounded-md text-on-surface-variant hover:bg-white/50 transition-colors font-label-md">Mid</button>
+<button class="px-md py-xs rounded-md text-on-surface-variant hover:bg-white/50 transition-colors font-label-md">Low</button>
+</div>
+<!-- Type Chips -->
+<div class="flex gap-xs">
+<button class="px-md py-xs border border-outline-variant rounded-full text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors">Deep Work</button>
+<button class="px-md py-xs border border-outline-variant rounded-full text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors">Creative</button>
+<button class="px-md py-xs border border-outline-variant rounded-full text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors">Admin</button>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<select class="bg-transparent border-none font-label-md text-on-surface-variant focus:ring-0 cursor-pointer">
+<option>Sort by Deadline</option>
+<option>Sort by Energy</option>
+<option>Sort by Name</option>
+</select>
+<button class="material-symbols-outlined text-on-surface-variant p-xs" data-icon="filter_list">filter_list</button>
+</div>
+</section>
+<!-- Task List / Table -->
+<div class="bento-card overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/10 bg-surface-container-low/50">
+<th class="pl-lg pr-md py-md w-12">
+<input class="quiet-checkbox opacity-50 cursor-not-allowed" disabled="" type="checkbox">
+</th>
+<th class="px-md py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Task Name</th>
+<th class="px-md py-md font-label-sm text-on-surface-variant uppercase tracking-wider text-center">Energy</th>
+<th class="px-md py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Type</th>
+<th class="px-md py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Deadline</th>
+<th class="px-md py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Est. Time</th>
+<th class="pr-lg pl-md py-md text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Task Row 1 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150">
+<td class="pl-lg pr-md py-md">
+<input class="quiet-checkbox" type="checkbox">
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface font-medium">Audit &amp; Update Design System</span>
+</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-primary/10 text-primary font-label-sm">High</span>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full border border-outline-variant/50 text-on-surface-variant font-label-sm">Creative</span>
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface-variant">Tomorrow, 4:00 PM</span>
+</td>
+<td class="px-md py-md"><button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors font-body-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>3h 30m</span>
+</button></td>
+<td class="pr-lg pl-md py-md text-right">
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors p-xs" data-icon="edit">edit</button>
+</td>
+</tr>
+<!-- Task Row 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150">
+<td class="pl-lg pr-md py-md">
+<input class="quiet-checkbox" type="checkbox">
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface font-medium">Monthly Cloud Architecture Review</span>
+</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-[#E7C365]/20 text-[#594400] font-label-sm">Mid</span>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full border border-outline-variant/50 text-on-surface-variant font-label-sm">Deep Work</span>
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface-variant">Oct 24, 2023</span>
+</td>
+<td class="px-md py-md"><button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors font-body-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>2h 15m</span>
+</button></td>
+<td class="pr-lg pl-md py-md text-right">
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors p-xs" data-icon="edit">edit</button>
+</td>
+</tr>
+<!-- Task Row 3 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150">
+<td class="pl-lg pr-md py-md">
+<input class="quiet-checkbox" type="checkbox">
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface font-medium">Review engineering timesheets</span>
+</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-[#D1D1CF]/30 text-on-surface-variant font-label-sm">Low</span>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full border border-outline-variant/50 text-on-surface-variant font-label-sm">Admin</span>
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface-variant">Oct 25, 2023</span>
+</td>
+<td class="px-md py-md"><button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors font-body-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>45m</span>
+</button></td>
+<td class="pr-lg pl-md py-md text-right">
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors p-xs" data-icon="edit">edit</button>
+</td>
+</tr>
+<!-- Task Row 4 (Completed State Mockup) -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150 opacity-60">
+<td class="pl-lg pr-md py-md">
+<input checked="" class="quiet-checkbox" type="checkbox">
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface-variant line-through">Draft Q4 Strategy Roadmap</span>
+</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-primary/5 text-on-surface-variant font-label-sm">High</span>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full border border-outline-variant/20 text-on-surface-variant font-label-sm">Strategy</span>
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface-variant">Completed</span>
+</td>
+<td class="px-md py-md"><button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors font-body-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>4h 00m</span>
+</button></td>
+<td class="pr-lg pl-md py-md text-right">
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors p-xs" data-icon="edit">edit</button>
+</td>
+</tr>
+<!-- Task Row 5 -->
+<tr class="group hover:bg-surface-container-low transition-colors duration-150">
+<td class="pl-lg pr-md py-md">
+<input class="quiet-checkbox" type="checkbox">
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface font-medium">User Interview Synthesis (Project Apollo)</span>
+</td>
+<td class="px-md py-md text-center">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-[#E7C365]/20 text-[#594400] font-label-sm">Mid</span>
+</td>
+<td class="px-md py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full border border-outline-variant/50 text-on-surface-variant font-label-sm">Deep Work</span>
+</td>
+<td class="px-md py-md">
+<span class="font-body-md text-on-surface-variant">Oct 26, 2023</span>
+</td>
+<td class="px-md py-md"><button class="flex items-center gap-xs text-on-surface-variant hover:text-primary transition-colors font-body-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>1h 45m</span>
+</button></td>
+<td class="pr-lg pl-md py-md text-right">
+<button class="material-symbols-outlined text-outline group-hover:text-primary transition-colors p-xs" data-icon="edit">edit</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Table Pagination/Footer -->
+<div class="bg-surface-container-low/30 border-t border-outline-variant/10 px-lg py-sm flex justify-between items-center">
+<p class="font-label-md text-on-surface-variant">Showing 5 of 42 tasks</p>
+<div class="flex items-center gap-xs">
+<button class="p-xs hover:bg-surface-variant rounded-md text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-md py-xs bg-white border border-outline-variant rounded-md font-label-md text-primary shadow-sm">1</button>
+<button class="px-md py-xs hover:bg-surface-variant rounded-md font-label-md text-on-surface-variant">2</button>
+<button class="px-md py-xs hover:bg-surface-variant rounded-md font-label-md text-on-surface-variant">3</button>
+<button class="p-xs hover:bg-surface-variant rounded-md text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Insights Section (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg pt-xl">
+<div class="bento-card p-lg space-y-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-label-sm text-on-surface-variant uppercase tracking-wider">List Health</h3>
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+</div>
+<div class="flex items-end gap-sm"><div class="flex flex-col">
+<span class="font-headline-lg text-on-surface">14.2h</span>
+<span class="font-label-md text-green-600">Total Estimated Effort</span>
+</div></div>
+<p class="font-body-md text-on-surface-variant">24% of high-energy tasks are ready for tomorrow morning.</p>
+</div>
+<div class="bento-card p-lg space-y-sm">
+<div class="flex items-center justify-between">
+<h3 class="font-label-sm text-on-surface-variant uppercase tracking-wider">Energy Distribution</h3>
+<span class="material-symbols-outlined text-tertiary" data-icon="pie_chart">pie_chart</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 35%"></div>
+<div class="h-full bg-tertiary" style="width: 45%"></div>
+<div class="h-full bg-outline-variant" style="width: 20%"></div>
+</div>
+<div class="flex justify-between font-label-sm text-on-surface-variant">
+<span>High (35%)</span>
+<span>Mid (45%)</span>
+<span>Low (20%)</span>
+</div>
+</div>
+<div class="bento-card p-lg bg-primary text-on-primary space-y-sm relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-label-sm text-primary-fixed uppercase tracking-wider">Smart Suggestion</h3>
+<p class="font-body-md mt-sm">Your energy usually peaks at 10 AM. Schedule the "Design Audit" for tomorrow morning.</p>
+<button class="mt-md px-md py-xs bg-white/20 hover:bg-white/30 rounded-lg font-label-md transition-colors">Apply Schedule</button>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-white/5 text-[120px] rotate-12" data-icon="auto_awesome">auto_awesome</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-[#2D4C3E] text-white rounded-full shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 z-50">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+</body></html>
